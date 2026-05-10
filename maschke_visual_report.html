@@ -1,0 +1,325 @@
+
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Մաշկեի թեորեմի հաշվարկ — G = S3 x Z5</title>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #f5f1ea;
+      color: #1f2933;
+      line-height: 1.6;
+    }
+    header {
+      padding: 42px 7vw;
+      background: linear-gradient(135deg, #2f2a24, #6b513d);
+      color: white;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 17px;
+    }
+    main {
+      padding: 30px 7vw 60px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(31, 41, 51, 0.10);
+      border: 1px solid rgba(95, 80, 60, 0.10);
+      overflow-x: auto;
+    }
+    h2 {
+      margin-top: 38px;
+      color: #3f3328;
+      border-left: 6px solid #b08968;
+      padding-left: 12px;
+    }
+    h3 {
+      margin-top: 0;
+      color: #493729;
+    }
+    h4 {
+      margin-bottom: 8px;
+      color: #493729;
+    }
+    .math {
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee2d6;
+      text-align: left;
+    }
+    th {
+      background: #efe3d5;
+      color: #3f3328;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .ok {
+      background: #dff5e6;
+      color: #147a3d;
+    }
+    .bad {
+      background: #ffe0e0;
+      color: #a12a2a;
+    }
+    .note {
+      background: #fff8eb;
+      border-left: 5px solid #d6a75d;
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin: 18px 0;
+    }
+    .vectors {
+      padding-left: 18px;
+    }
+    .big-result {
+      font-size: 18px;
+      background: #fff;
+      border: 2px solid #d6b18b;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Մաշկեի թեորեմի քայլային հաշվարկ</h1>
+  <p>Խումբը՝ \(G=S_3\times Z_5\), տարածությունը՝ \(V=\mathbb R^8\)</p>
+</header>
+
+<main>
+
+  <h2>1. Ծնիչների մատրիցները ստանդարտ բազիսում</h2>
+  <div class="grid">
+    
+    <div class='card'>
+      <h3>p(r)</h3>
+      <div class='math'>\[\left[\begin{matrix}0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{matrix}\right]\]</div>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>p(s)</h3>
+      <div class='math'>\[\left[\begin{matrix}0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{matrix}\right]\]</div>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>p(k)</h3>
+      <div class='math'>\[\left[\begin{matrix}1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\\0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\end{matrix}\right]\]</div>
+    </div>
+    
+  </div>
+
+  <h2>2. Մաշկեի քայլային կառուցումը</h2>
+  <div class="grid">
+    
+    <div class='card'>
+      <h3>W1</h3>
+      <p>Բազիսային վեկտորներ՝</p>
+      <ul class='vectors'><li><div class='math'>\[\left(1, 1, 1, 0, 0, 0, 0, 0\right)\]</div></li></ul>
+      <p><b>Չափողականություն.</b> 1</p>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>W2</h3>
+      <p>Բազիսային վեկտորներ՝</p>
+      <ul class='vectors'><li><div class='math'>\[\left(0, 0, 0, 1, 1, 1, 1, 1\right)\]</div></li></ul>
+      <p><b>Չափողականություն.</b> 1</p>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>W3</h3>
+      <p>Բազիսային վեկտորներ՝</p>
+      <ul class='vectors'><li><div class='math'>\[\left(1, -1, 0, 0, 0, 0, 0, 0\right)\]</div></li><li><div class='math'>\[\left(0, 1, -1, 0, 0, 0, 0, 0\right)\]</div></li></ul>
+      <p><b>Չափողականություն.</b> 2</p>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>W4</h3>
+      <p>Բազիսային վեկտորներ՝</p>
+      <ul class='vectors'><li><div class='math'>\[\left(0, 0, 0, 1, - \frac{1}{4} + \frac{\sqrt{5}}{4}, - \frac{\sqrt{5}}{4} - \frac{1}{4}, - \frac{\sqrt{5}}{4} - \frac{1}{4}, - \frac{1}{4} + \frac{\sqrt{5}}{4}\right)\]</div></li><li><div class='math'>\[\left(0, 0, 0, 0, \frac{\sqrt{2 \sqrt{5} + 10}}{4}, \frac{\sqrt{10 - 2 \sqrt{5}}}{4}, - \frac{\sqrt{10 - 2 \sqrt{5}}}{4}, - \frac{\sqrt{2 \sqrt{5} + 10}}{4}\right)\]</div></li></ul>
+      <p><b>Չափողականություն.</b> 2</p>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>W5</h3>
+      <p>Բազիսային վեկտորներ՝</p>
+      <ul class='vectors'><li><div class='math'>\[\left(0, 0, 0, 1, - \frac{\sqrt{5}}{4} - \frac{1}{4}, - \frac{1}{4} + \frac{\sqrt{5}}{4}, - \frac{1}{4} + \frac{\sqrt{5}}{4}, - \frac{\sqrt{5}}{4} - \frac{1}{4}\right)\]</div></li><li><div class='math'>\[\left(0, 0, 0, 0, \frac{\sqrt{10 - 2 \sqrt{5}}}{4}, - \frac{\sqrt{2 \sqrt{5} + 10}}{4}, \frac{\sqrt{2 \sqrt{5} + 10}}{4}, - \frac{\sqrt{10 - 2 \sqrt{5}}}{4}\right)\]</div></li></ul>
+      <p><b>Չափողականություն.</b> 2</p>
+    </div>
+    
+  </div>
+
+  <div class="card">
+    <h3>Օրթոգոնալ լրացումների չափողականություններ</h3>
+    <table>
+      <tr><th>Ենթատարածություն</th><th>Չափողականություն</th></tr>
+      <tr><td>\(W_1^\perp\)</td><td>7</td></tr>
+      <tr><td>\((W_1\oplus W_2)^\perp\)</td><td>6</td></tr>
+      <tr><td>\((W_1\oplus W_2\oplus W_3)^\perp\)</td><td>4</td></tr>
+    </table>
+  </div>
+
+  <h2>3. Ինվարիանտության ստուգում</h2>
+  <div class="grid">
+    
+    <h4>W1 ինվարիանտության ստուգում</h4>
+    <table>
+      <tr><th>Ծնիչ</th><th>Արդյունք</th></tr>
+      <tr><td>p(r)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(s)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(k)</td><td><span class='badge ok'>ճիշտ է</span></td></tr>
+    </table>
+    
+    
+    <h4>W2 ինվարիանտության ստուգում</h4>
+    <table>
+      <tr><th>Ծնիչ</th><th>Արդյունք</th></tr>
+      <tr><td>p(r)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(s)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(k)</td><td><span class='badge ok'>ճիշտ է</span></td></tr>
+    </table>
+    
+    
+    <h4>W3 ինվարիանտության ստուգում</h4>
+    <table>
+      <tr><th>Ծնիչ</th><th>Արդյունք</th></tr>
+      <tr><td>p(r)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(s)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(k)</td><td><span class='badge ok'>ճիշտ է</span></td></tr>
+    </table>
+    
+    
+    <h4>W4 ինվարիանտության ստուգում</h4>
+    <table>
+      <tr><th>Ծնիչ</th><th>Արդյունք</th></tr>
+      <tr><td>p(r)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(s)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(k)</td><td><span class='badge ok'>ճիշտ է</span></td></tr>
+    </table>
+    
+    
+    <h4>W5 ինվարիանտության ստուգում</h4>
+    <table>
+      <tr><th>Ծնիչ</th><th>Արդյունք</th></tr>
+      <tr><td>p(r)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(s)</td><td><span class='badge ok'>ճիշտ է</span></td></tr><tr><td>p(k)</td><td><span class='badge ok'>ճիշտ է</span></td></tr>
+    </table>
+    
+  </div>
+
+  <div class="card">
+    <h3>W3-ի ավտոմատ ստուգում</h3>
+    <p>Սկսելով միայն u1 վեկտորից և փակելով ծնիչների ազդեցությամբ՝ կոդը ստանում է նույն ենթատարածությունը, ինչ ձեռքով ստացված W3։</p>
+    <p>Արդյունք՝ <span class='badge ok'>ճիշտ է</span></p>
+  </div>
+
+  <h2>4. Չբերվող լինելու ստուգումներ</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>W1 և W2</h3>
+      <p>\(\dim W_1=1\) և \(\dim W_2=1\)։</p>
+      <p>Ուստի երկուսն էլ չբերվող են։</p>
+    </div>
+
+    <div class="card">
+      <h3>W3</h3>
+      <p>\(u_1,u_2\) բազիսում՝</p>
+      <div class='math'>\[[p(s)]_{W_3}=\left[\begin{matrix}-1 & 1\\-1 & 0\end{matrix}\right]\]</div>
+      <p>Բնութագրիչ բազմանդամը՝</p>
+      <div class='math'>\[\chi(\lambda)=\lambda^{2} + \lambda + 1\]</div>
+      <p>Քանի որ \(\lambda^2+\lambda+1\) բազմանդամը իրական արմատ չունի, \(W_3\) չբերվող է։</p>
+    </div>
+
+    <div class="card">
+      <h3>W4 և W5</h3>
+      <p>\(W_4\) և \(W_5\) երկչափ են։ Նրանց վրա \(p(k)\)-ը պտույտ է համապատասխանաբար \(2\pi/5\) և \(4\pi/5\) անկյուններով։</p>
+      <div class='math'>\[[p(k)]_{W_4}=\begin{pmatrix}\cos\frac{2\pi}{5}&-\sin\frac{2\pi}{5}\\\sin\frac{2\pi}{5}&\cos\frac{2\pi}{5}\end{pmatrix}\]</div>
+      <div class='math'>\[[p(k)]_{W_5}=\begin{pmatrix}\cos\frac{4\pi}{5}&-\sin\frac{4\pi}{5}\\\sin\frac{4\pi}{5}&\cos\frac{4\pi}{5}\end{pmatrix}\]</div>
+      <p>Այս պտույտները իրական ինվարիանտ ուղիղ չունեն, հետևաբար \(W_4,W_5\) չբերվող են։</p>
+    </div>
+  </div>
+
+  <h2>5. Վերջնական բազիսը և ծնիչների մատրիցները նոր բազիսում</h2>
+  <div class="card">
+    <p>Ընտրում ենք բազիսը՝</p>
+    <div class='math'>\[\mathcal B=(v_1,v_2,u_1,u_2,a_1,b_1,a_2,b_2)\]</div>
+  </div>
+
+  <div class="grid">
+    
+    <div class='card'>
+      <h3>\([p(r)]_{\mathcal B}\)</h3>
+      <div class='math'>\[\left[\begin{matrix}1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 0 & -1 & 1 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{matrix}\right]\]</div>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>\([p(s)]_{\mathcal B}\)</h3>
+      <div class='math'>\[\left[\begin{matrix}1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 0 & -1 & 1 & 0 & 0 & 0 & 0\\0 & 0 & -1 & 0 & 0 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{matrix}\right]\]</div>
+    </div>
+    
+    
+    <div class='card'>
+      <h3>\([p(k)]_{\mathcal B}\)</h3>
+      <div class='math'>\[
+\begin{pmatrix}
+1&0&0&0&0&0&0&0\\
+0&1&0&0&0&0&0&0\\
+0&0&1&0&0&0&0&0\\
+0&0&0&1&0&0&0&0\\
+0&0&0&0&\cos\frac{2\pi}{5}&-\sin\frac{2\pi}{5}&0&0\\
+0&0&0&0&\sin\frac{2\pi}{5}&\cos\frac{2\pi}{5}&0&0\\
+0&0&0&0&0&0&\cos\frac{4\pi}{5}&-\sin\frac{4\pi}{5}\\
+0&0&0&0&0&0&\sin\frac{4\pi}{5}&\cos\frac{4\pi}{5}
+\end{pmatrix}
+\]</div>
+    </div>
+    
+  </div>
+
+  <h2>6. Վերջնական արդյունք</h2>
+  <div class="card big-result">
+    <p>Վերջնական բազիսի ռանգը՝ <b>8</b>։ Քանի որ \(\dim V=8\), ստանում ենք ամբողջ տարածության վերլուծությունը՝</p>
+    <div class='math'>\[V=W_1\oplus W_2\oplus W_3\oplus W_4\oplus W_5\]</div>
+    <p>Չափողականությունների գումարը՝</p>
+    <div class='math'>\[1+1+2+2+2=8\]</div>
+  </div>
+</main>
+</body>
+</html>
